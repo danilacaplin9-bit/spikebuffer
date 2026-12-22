@@ -6,7 +6,7 @@
 
 using namespace geode::prelude;
 
-class SpikeBuffPopup : public Popup<> {
+class SpikeBuffPopup : public geode::Popup {
 protected:
     int m_selectedSpikeID = 8; // 8 = Large, 39 = Medium, 103 = Small
     TextInput* m_offsetInput = nullptr;
@@ -26,7 +26,9 @@ protected:
         setBtnColor(m_btnSmall, m_selectedSpikeID == 103);
     }
 
-    bool setup() override {
+    bool init() override {
+        if (!Popup::init(340.f, 275.f)) return false;
+
         this->setTitle("Spike Buff Helper");
 
         auto winSize = m_mainLayer->getContentSize();
@@ -156,11 +158,11 @@ protected:
 public:
     static SpikeBuffPopup* create() {
         auto ret = new SpikeBuffPopup();
-        if (ret && ret->initAnchored(340.f, 275.f)) {
+        if (ret && ret->init()) {
             ret->autorelease();
             return ret;
         }
-        CC_SAFE_DELETE(ret);
+        delete ret;
         return nullptr;
     }
 };
