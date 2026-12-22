@@ -1,1 +1,12 @@
-
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091"
+	},
+	"id": "creator.spike-buff-helper",
+	"name": "Spike Buff Helper",
+	"version": "v1.0.0",
+	"developer": "GPCreator",
+	"description": "Adds configurable spikes next to selected objects for easy buffing."
+}
