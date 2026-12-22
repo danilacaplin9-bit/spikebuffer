@@ -171,20 +171,14 @@ class $modify(MyEditorPauseLayer, EditorPauseLayer) {
     bool init(LevelEditorLayer* editor) {
         if (!EditorPauseLayer::init(editor)) return false;
 
-        auto spr = ButtonSprite::create("Spike Buff", "goldFont.fnt", "GJ_button_01.png", 0.65f);
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
+        auto spr = ButtonSprite::create("Spike Buff", "goldFont.fnt", "GJ_button_01.png", 0.7f);
         auto btn = CCMenuItemSpriteExtra::create(spr, this, menu_selector(MyEditorPauseLayer::onOpenSpikeBuff));
 
-        if (auto menu = this->getChildByID("actions-menu")) {
-            menu->addChild(btn);
-            menu->updateLayout();
-        } else if (auto menu = this->getChildByID("resume-menu")) {
-            menu->addChild(btn);
-            menu->updateLayout();
-        } else {
-            auto fallbackMenu = CCMenu::createWithItem(btn);
-            fallbackMenu->setPosition({85.f, 65.f});
-            this->addChild(fallbackMenu);
-        }
+        auto menu = CCMenu::createWithItem(btn);
+        menu->setPosition({85.f, winSize.height - 85.f});
+        menu->setZOrder(999);
+        this->addChild(menu);
 
         return true;
     }
